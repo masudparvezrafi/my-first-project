@@ -1,0 +1,105 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <iomanip>
+
+using namespace std;
+
+// Structure to store student data
+struct Student {
+    string name;
+    int roll;
+    float marks;
+};
+
+// Function to add student
+void addStudent(vector<Student> &students) {
+    Student s;
+    cout << "\nEnter student name: ";
+    cin.ignore();
+    getline(cin, s.name);
+
+    cout << "Enter roll number: ";
+    cin >> s.roll;
+
+    cout << "Enter marks: ";
+    cin >> s.marks;
+
+    students.push_back(s);
+    cout << "Student added successfully!\n";
+}
+
+// Function to display all students
+void displayStudents(const vector<Student> &students) {
+    if (students.empty()) {
+        cout << "\nNo student records found!\n";
+        return;
+    }
+
+    cout << "\n----- Student List -----\n";
+    cout << left << setw(15) << "Name"
+         << setw(10) << "Roll"
+         << setw(10) << "Marks" << endl;
+
+    for (const auto &s : students) {
+        cout << left << setw(15) << s.name
+             << setw(10) << s.roll
+             << setw(10) << s.marks << endl;
+    }
+}
+
+// Function to find highest scorer
+void highestMarks(const vector<Student> &students) {
+    if (students.empty()) {
+        cout << "\nNo student records available!\n";
+        return;
+    }
+
+    Student top = students[0];
+
+    for (const auto &s : students) {
+        if (s.marks > top.marks) {
+            top = s;
+        }
+    }
+
+    cout << "\nTop Student:\n";
+    cout << "Name: " << top.name << "\n";
+    cout << "Roll: " << top.roll << "\n";
+    cout << "Marks: " << top.marks << "\n";
+}
+
+int main() {
+    vector<Student> students;
+    int choice;
+
+    do {
+        cout << "\n===== Student Management System =====\n";
+        cout << "1. Add Student\n";
+        cout << "2. Display Students\n";
+        cout << "3. Show Top Student\n";
+        cout << "4. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                addStudent(students);
+                break;
+            case 2:
+                displayStudents(students);
+                break;
+            case 3:
+                highestMarks(students);
+                break;
+            case 4:
+                cout << "Exiting program...\n";
+                break;
+            default:
+                cout << "Invalid choice! Try again.\n";
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
